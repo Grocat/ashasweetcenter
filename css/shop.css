@@ -1,0 +1,46 @@
+/* Shopping interactions shared with the homepage. */
+.cart-toggle { position:relative; }
+.cart-count { position:absolute; top:2px; right:1px; min-width:17px; padding:1px 3px; background:var(--burgundy); color:var(--white); border-radius:12px; font:700 10px/15px var(--sans); text-align:center; }
+.shop-navigation { position:relative; flex-shrink:0; }
+.shop-disclosure { opacity:0; position:absolute; inset:auto 0 -15px auto; height:20px; width:25px; padding:0; border:1px solid var(--line); background:var(--white); color:var(--ink); font-size:10px; z-index:1; }
+.shop-disclosure:focus-visible { opacity:1; }
+.shop-flyout { position:absolute; top:100%; left:0; min-width:200px; list-style:none; padding:12px; margin:0; border:1px solid var(--line); background:var(--white); box-shadow:0 8px 24px #0a070619; }
+.shop-flyout a { padding:8px 10px; }
+.footer-bottom .official-footer-link { color:inherit; }
+.footer-bottom .official-footer-link:hover { color:var(--burgundy); }
+.search-suggestions { list-style:none; margin:10px 0 0; padding:0; }
+.search-suggestions a { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:10px; align-items:center; border-bottom:1px solid var(--line); padding:8px 0; font-size:13px; line-height:1.4; }
+.search-suggestions img { aspect-ratio:1; object-fit:cover; }
+.search-suggestions strong { color:var(--burgundy); }
+.search-dialog .search-status { margin:10px 0 0; }
+.search-dialog .search-status:empty { margin:0; }
+.cart-drawer { position:fixed; inset:0 0 0 auto; margin:0; width:min(100%,485px); height:100%; max-height:none; max-width:none; padding:24px clamp(16px,5vw,30px); }
+.cart-drawer[open] { display:flex; flex-direction:column; }
+.cart-drawer .dialog-close { margin:0 0 8px; }
+.cart-drawer h2 { margin:0 0 8px; }
+.cart-drawer .cart-note { padding-bottom:16px; margin:0; border-bottom:1px solid var(--line); font-size:13px; }
+.cart-content { flex:1; min-height:0; overflow:auto; }
+.cart-item { display:grid; grid-template-columns:60px minmax(0,1fr) auto; align-items:start; gap:10px; padding:16px 1px; border-bottom:1px solid var(--line); }
+.cart-item img { aspect-ratio:1; object-fit:cover; }
+.cart-item h3 { font-size:16px; overflow-wrap:anywhere; }
+.cart-drawer .cart-item p { margin:4px 0 8px; font-size:12px; }
+.cart-item > strong { font-size:13px; color:var(--burgundy); }
+.cart-item-actions { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+.cart-remove { padding:5px 2px; background:transparent; color:var(--burgundy); border:0; text-decoration:underline; font-size:12px; min-height:40px; }
+.cart-empty { text-align:center; padding:45px 10px; }
+.cart-empty > i { color:var(--gold); margin-bottom:12px; font-size:28px; }
+.cart-actions { padding-top:16px; display:grid; gap:8px; background:var(--cream); }
+.cart-subtotal { display:flex; justify-content:space-between; gap:10px; font-weight:600; }
+.quantity-control { display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--white); }
+.quantity-control button { display:grid; place-items:center; color:var(--burgundy); width:40px; height:40px; border:0; background:transparent; font-size:12px; }
+.quantity-control button:hover:not(:disabled) { background:var(--beige); }
+.quantity-control input,.quantity-control span { width:45px; text-align:center; border:0; padding:0; background:transparent; appearance:textfield; -moz-appearance:textfield; font-size:14px; }
+.quantity-control input::-webkit-inner-spin-button,.quantity-control input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.shop-toast { position:fixed; z-index:21; inset:auto 14px 16px auto; max-width:calc(100% - 28px); padding:10px 16px; background:var(--ink); color:var(--cream); font-size:13px; opacity:0; pointer-events:none; transition:opacity .18s; }
+.shop-toast.visible { opacity:1; }
+@media (max-width:1050px) {
+  .shop-navigation { min-width:0; }
+  .shop-disclosure { inset:0 0 auto auto; width:46px; height:100%; }
+  .shop-flyout { z-index:1; min-width:min(200px,85vw); }
+  .shop-flyout a { white-space:normal; }
+}
